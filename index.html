@@ -266,9 +266,17 @@ function beep(freq, ms, vol = 0.9) {
   o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + ms / 1000);
 }
 function endChime() { beep(880, 250); setTimeout(() => beep(1175, 250), 260); setTimeout(() => beep(1568, 500), 520); if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+// 読み上げで漢字を読み間違えるもの（ボール点がし・太しもも 11/22）は、声にするときだけひらがなに置きかえる
+const YOMI = [
+  ['足裏のボール転がし', 'あしうらの ボールころがし'], ['太ももの裏', 'ふとももの うら'], ['股関節の前側', 'こかんせつの まえがわ'],
+  ['肩甲骨寄せ', 'けんこうこつよせ'], ['片脚', 'かたあし'], ['肩回し', 'かたまわし'], ['キャット＆カウ', 'キャット アンド カウ'],
+  ['お尻', 'おしり'], ['肩', 'かた'], ['胸', 'むね'], ['首', 'くび'], ['左', 'ひだり'], ['右', 'みぎ'],
+  ['伸ばす', 'のばす'], ['曲げる', 'まげる'], ['休み', 'やすみ'], ['次は', 'つぎは'], ['秒', 'びょう'], ['回', 'かい'],
+];
+function yomi(t) { return YOMI.reduce((s, [k, v]) => s.split(k).join(v), t); }
 function say(t) {
   if ($('voice').value !== '1' || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = 1.05; speechSynthesis.speak(u);
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(yomi(t)); u.lang = 'ja-JP'; u.rate = 1.05; speechSynthesis.speak(u);
 }
 
 // ===== 実行 =====
