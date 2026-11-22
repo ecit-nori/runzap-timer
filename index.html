@@ -72,8 +72,9 @@
   <h1>体幹・ストレッチタイマー</h1>
   <div class="tabs" id="tabs">
     <div class="tab" data-p="run">走った日<small>体幹</small></div>
-    <div class="tab" data-p="gym">月・金<small>体幹＋筋トレ</small></div>
-    <div class="tab" data-p="tired">疲れた日<small>2つだけ</small></div>
+    <div class="tab" data-p="leg">月・水<small>脚＋インナー</small></div>
+    <div class="tab" data-p="inner">金<small>インナー</small></div>
+    <div class="tab" data-p="tired">出張<small>疲れた日も・3つ</small></div>
     <div class="tab" data-p="am">朝<small>ストレッチ</small></div>
     <div class="tab" data-p="pm">夜<small>ストレッチ＋足裏</small></div>
   </div>
@@ -125,7 +126,7 @@
 
 </div>
 <script>
-// ===== メニュー（プラン.md・カレンダー「体幹（月・金は＋筋トレ）20分」の内容） =====
+// ===== メニュー（プラン.md・カレンダー「月・水 脚＋インナー」「金 インナーと体幹」の内容。11/22 見直し） =====
 // type: time＝秒で数える／reps＝回数（テンポの音に合わせて数える）。tempo＝1回の秒数
 const EX = [
   {id:'plank', name:'プランク', group:'体幹', must:true, type:'time', sec:30,
@@ -152,6 +153,25 @@ const EX = [
   {id:'single', name:'片脚スクワット', group:'筋トレ', must:false, gymOnly:true, from:'2026-12-01', type:'reps', reps:10, tempo:4, sides:true,
    how:['いすの前で片足で立つ','いすに座るまで、ゆっくりしゃがむ','同じ足で立ち上がる'],
    ng:'ひざが内側に入る'},
+  // ===== 脚とインナー（11/22 見直し：ロング16kmの残り2kmで腸腰筋とふくらはぎが先に疲れたため） =====
+  {id:'dead', name:'デッドバグ', group:'インナー', must:false, type:'reps', reps:10, tempo:4, sides:true,
+   how:['あお向けで、両腕を天井へ、ひざは90度に曲げて上げる','腰を床に押しつけたまま、片腕と反対の脚をゆっくり床すれすれまで伸ばす','2秒で伸ばして2秒で戻す。反対側も同じように'],
+   ng:'腰が床から浮く（浮くなら伸ばす幅を小さく）'},
+  {id:'knee', name:'もも上げキープ', group:'腸腰筋', must:false, type:'time', sec:30, sides:true,
+   how:['壁の横に立ち、片手を壁に添える','片方のももを腰の高さまで上げ、10秒止めて下ろす（3回くり返す）','上半身はまっすぐ。軸足のお尻にも力を入れる'],
+   ng:'上半身が後ろに倒れる・ももが下がる'},
+  {id:'clam', name:'クラムシェル', group:'お尻の横', must:false, type:'reps', reps:15, tempo:2, sides:true,
+   how:['横向きに寝て、ひざを90度に曲げ、かかとをそろえる','かかとをつけたまま、上のひざを貝のように開く','腰が後ろに倒れない範囲で開き、ゆっくり閉じる'],
+   ng:'腰ごと後ろに倒れる'},
+  {id:'hip1', name:'片脚ヒップリフト', group:'お尻', must:false, type:'reps', reps:10, tempo:3, sides:true,
+   how:['あお向けで、ひざを90度に曲げる','片脚を伸ばして浮かせる','床についた足のかかとで押してお尻を上げ、1秒止めてゆっくり下ろす'],
+   ng:'腰が反る・お尻が左右に傾く'},
+  {id:'calf1', name:'片脚カーフレイズ（ひざを伸ばす）', group:'ふくらはぎ', must:false, type:'reps', reps:15, tempo:2, sides:true,
+   how:['壁に手を添えて片脚で立つ','ひざを伸ばしたまま、かかとを高く上げて1秒止める','ゆっくり下ろす'],
+   ng:'反動をつける・足首が外に倒れる'},
+  {id:'calf2', name:'片脚カーフレイズ（ひざを曲げる）', group:'ふくらはぎ', must:false, type:'reps', reps:15, tempo:2, sides:true,
+   how:['壁に手を添えて片脚で立ち、ひざを軽く曲げる','ひざを曲げたまま、かかとを上げて1秒止める','ゆっくり下ろす。長い距離で効いてくる、ふくらはぎの奥の筋肉（ヒラメ筋）を鍛える'],
+   ng:'上がるときにひざが伸びる'},
   // ===== 朝ストレッチ（カレンダー「朝ストレッチ（5分）」） =====
   {id:'shoulder', name:'肩回し', group:'朝ストレッチ', must:true, type:'reps', reps:20, tempo:2,
    how:['両手の指先を肩にのせる','ひじで大きな円をかくように回す','前回し10回 → 後ろ回し10回'],
@@ -195,9 +215,10 @@ const EX = [
    ng:'かかとが浮く'},
 ];
 const PRESET = {
-  run:   {must:['plank','hip'], show:['plank','hip','side','bird','calf']},
-  gym:   {must:['plank','hip','squat','lunge'], show:['plank','hip','side','bird','calf','squat','lunge','single']},
-  tired: {must:['plank','hip'], show:['plank','hip']},
+  run:   {must:['plank','hip'], show:['plank','hip','dead','side','bird','calf'], title:'体幹'},
+  leg:   {must:['dead','knee','clam','hip1','calf1','calf2','squat','lunge'], show:['dead','knee','clam','hip1','calf1','calf2','squat','lunge','plank','side','single'], title:'脚＋インナー'},
+  inner: {must:['dead','plank','clam','hip1'], show:['dead','plank','clam','hip1','side','bird','knee'], title:'インナーと体幹'},
+  tired: {must:['dead','clam','hip1'], show:['dead','clam','hip1'], title:'出張・疲れた日のインナー'},
   am:    {must:['shoulder','blade','cat'], show:['shoulder','blade','cat'], stretch:true, title:'朝ストレッチ'},
   pm:    {must:['hams','hipf','calfs','calfb','ball'], show:['hams','hipf','calfs','calfb','ball','chest','shld','neck','glute','towel'], stretch:true, title:'夜ストレッチ'},
 };
@@ -205,7 +226,7 @@ const $ = id => document.getElementById(id);
 const byId = id => EX.find(e => e.id === id);
 const today = new Date();
 const hr = today.getHours();
-let preset = (hr >= 4 && hr < 11) ? 'am' : (today.getDay() === 1 || today.getDay() === 5) ? 'gym' : 'run';
+let preset = (hr >= 4 && hr < 11) ? 'am' : (today.getDay() === 1 || today.getDay() === 3) ? 'leg' : today.getDay() === 5 ? 'inner' : 'run';
 const chosen = {}; // 任意の種目のチェック
 
 function drawList() {
@@ -271,7 +292,7 @@ const YOMI = [
   ['足裏のボール転がし', 'あしうらの ボールころがし'], ['太ももの裏', 'ふとももの うら'], ['股関節の前側', 'こかんせつの まえがわ'],
   ['肩甲骨寄せ', 'けんこうこつよせ'], ['片脚', 'かたあし'], ['肩回し', 'かたまわし'], ['キャット＆カウ', 'キャット アンド カウ'],
   ['お尻', 'おしり'], ['肩', 'かた'], ['胸', 'むね'], ['首', 'くび'], ['左', 'ひだり'], ['右', 'みぎ'],
-  ['伸ばす', 'のばす'], ['曲げる', 'まげる'], ['休み', 'やすみ'], ['次は', 'つぎは'], ['秒', 'びょう'], ['回', 'かい'],
+  ['もも上げ', 'ももあげ'], ['伸ばす', 'のばす'], ['曲げる', 'まげる'], ['休み', 'やすみ'], ['次は', 'つぎは'], ['秒', 'びょう'], ['回', 'かい'],
 ];
 function yomi(t) { return YOMI.reduce((s, [k, v]) => s.split(k).join(v), t); }
 function say(t) {
@@ -353,7 +374,7 @@ function finish() {
   $('pauseBtn').disabled = true; $('skipBtn').disabled = true;
   const sets = +$('sets').value;
   const parts = selected().map(id => { const e = byId(id); return `${e.name}${e.type === 'time' ? exSec(e) + '秒' : e.reps + '回'}${e.sides ? '（左右）' : ''}`; });
-  $('report').textContent = PRESET[preset].stretch ? `${PRESET[preset].title}やった：${parts.join('・')}` : `体幹やった：${parts.join('・')}　×${sets}セット`;
+  $('report').textContent = PRESET[preset].stretch ? `${PRESET[preset].title}やった：${parts.join('・')}` : `${PRESET[preset].title}やった：${parts.join('・')}　×${sets}セット`;
   say('おつかれさまでした');
 }
 
