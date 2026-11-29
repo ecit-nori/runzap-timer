@@ -72,7 +72,7 @@
   <h1>体幹・ストレッチタイマー</h1>
   <div class="tabs" id="tabs">
     <div class="tab" data-p="run">走った日<small>体幹</small></div>
-    <div class="tab" data-p="leg">月・水<small>脚＋インナー</small></div>
+    <div class="tab" data-p="leg">月・水<small>ジョグの直後10分</small></div>
     <div class="tab" data-p="inner">金<small>インナー</small></div>
     <div class="tab" data-p="tired">出張<small>疲れた日も・3つ</small></div>
     <div class="tab" data-p="am">朝<small>ストレッチ</small></div>
@@ -216,7 +216,7 @@ const EX = [
 ];
 const PRESET = {
   run:   {must:['plank','hip'], show:['plank','hip','dead','side','bird','calf'], title:'体幹'},
-  leg:   {must:['dead','knee','clam','hip1','calf1','calf2','squat','lunge'], show:['dead','knee','clam','hip1','calf1','calf2','squat','lunge','plank','side','single'], title:'脚＋インナー'},
+  leg:   {must:['knee','lunge','hip1','calf2'], show:['knee','lunge','hip1','calf2','calf1','clam','dead','squat','plank','side','single'], title:'脚（ジョグの直後）'}, // 11/29 ジョグから帰ってすぐ・着替える前に10分（A案）
   inner: {must:['dead','plank','clam','hip1'], show:['dead','plank','clam','hip1','side','bird','knee'], title:'インナーと体幹'},
   tired: {must:['dead','clam','hip1'], show:['dead','clam','hip1'], title:'出張・疲れた日のインナー'},
   am:    {must:['shoulder','blade','cat'], show:['shoulder','blade','cat'], stretch:true, title:'朝ストレッチ'},
